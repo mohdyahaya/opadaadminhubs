@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Opada Admin Hubs"
+version = "1.0.0"
+id = "artifacts/opada-admin-hubs"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25714
+
+[services.development]
+run = "pnpm --filter @workspace/opada-admin-hubs run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/opada-admin-hubs", "run", "build" ]
+publicDir = "artifacts/opada-admin-hubs/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25714"
+BASE_PATH = "/"
